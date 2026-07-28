@@ -58,24 +58,26 @@ are ever considered, so the mod never touches unrelated terrain.
 
 | | |
 |---|---|
-| Minecraft | **1.21.1** (Fabric) |
-| Mod loader | Fabric Loader ≥ 0.15 |
-| Dependencies | [Fabric API](https://modrinth.com/mod/fabric-api), [MaLiLib](https://modrinth.com/mod/malilib) **0.21.x**, [Litematica](https://modrinth.com/mod/litematica) **0.19.x** |
+| Minecraft | **1.21.11** (Fabric) |
+| Mod loader | Fabric Loader ≥ 0.16 |
+| Dependencies | [Fabric API](https://modrinth.com/mod/fabric-api), [MaLiLib](https://modrinth.com/mod/malilib) **0.27.x**, [Litematica](https://modrinth.com/mod/litematica) **0.26.x** |
 | Optional | [Mod Menu](https://modrinth.com/mod/modmenu) (adds a config button) |
 
-> This build targets Minecraft **1.21.1**. To target a different Minecraft version you must also
+> This build targets Minecraft **1.21.11**. To target a different Minecraft version you must also
 > switch to the matching Litematica / MaLiLib / Fabric API / Yarn versions — see `gradle.properties`.
+> (MaLiLib and Litematica bundle their `conditional-mixin` dependency, so you do not need to install
+> it separately.)
 
 ---
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 1.21.1.
+1. Install Fabric Loader for Minecraft 1.21.11.
 2. Put these in your `mods/` folder:
    - Fabric API
-   - MaLiLib (1.21.1)
-   - Litematica (1.21.1)
-   - **Litematica Deprinter** (`litematica-deprinter-fabric-1.21.1-<version>.jar` from `build/libs/`)
+   - MaLiLib (1.21.11)
+   - Litematica (1.21.11)
+   - **Litematica Deprinter** (`litematica-deprinter-fabric-1.21.11-<version>.jar` from `build/libs/`)
    - *(optional)* Mod Menu
 3. Launch the game.
 

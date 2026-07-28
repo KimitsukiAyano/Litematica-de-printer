@@ -94,12 +94,12 @@ public class TargetFinder
 
                     IntBoundingBox box = part.getBox();
 
-                    int x1 = Math.max(box.minX, loMinX);
-                    int y1 = Math.max(box.minY, loMinY);
-                    int z1 = Math.max(box.minZ, loMinZ);
-                    int x2 = Math.min(box.maxX, loMaxX);
-                    int y2 = Math.min(box.maxY, loMaxY);
-                    int z2 = Math.min(box.maxZ, loMaxZ);
+                    int x1 = Math.max(box.minX(), loMinX);
+                    int y1 = Math.max(box.minY(), loMinY);
+                    int z1 = Math.max(box.minZ(), loMinZ);
+                    int x2 = Math.min(box.maxX(), loMaxX);
+                    int y2 = Math.min(box.maxY(), loMaxY);
+                    int z2 = Math.min(box.maxZ(), loMaxZ);
 
                     for (int y = y1; y <= y2; ++y)
                     {

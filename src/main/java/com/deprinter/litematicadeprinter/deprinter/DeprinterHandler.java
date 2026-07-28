@@ -8,8 +8,6 @@ import org.joml.Matrix4f;
 
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -29,7 +27,7 @@ import fi.dy.masa.litematica.world.WorldSchematic;
 import fi.dy.masa.malilib.interfaces.IClientTickHandler;
 import fi.dy.masa.malilib.interfaces.IRenderer;
 import fi.dy.masa.malilib.render.RenderUtils;
-import fi.dy.masa.malilib.util.Color4f;
+import fi.dy.masa.malilib.util.data.Color4f;
 
 import com.deprinter.litematicadeprinter.LitematicaDeprinter;
 import com.deprinter.litematicadeprinter.config.Configs;
@@ -316,7 +314,7 @@ public class DeprinterHandler implements IClientTickHandler, IRenderer
      */
     private static void switchToBestTool(ClientPlayerEntity player, BlockState state)
     {
-        int bestSlot = player.getInventory().selectedSlot;
+        int bestSlot = player.getInventory().getSelectedSlot();
         float bestSpeed = player.getInventory().getStack(bestSlot).getMiningSpeedMultiplier(state);
 
         for (int slot = 0; slot < 9; ++slot)
@@ -331,9 +329,9 @@ public class DeprinterHandler implements IClientTickHandler, IRenderer
             }
         }
 
-        if (bestSlot != player.getInventory().selectedSlot)
+        if (bestSlot != player.getInventory().getSelectedSlot())
         {
-            player.getInventory().selectedSlot = bestSlot;
+            player.getInventory().setSelectedSlot(bestSlot);
         }
     }
 
@@ -402,14 +400,8 @@ public class DeprinterHandler implements IClientTickHandler, IRenderer
             return;
         }
 
-        RenderUtils.color(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderUtils.setupBlend();
-        RenderSystem.enableDepthTest();
-        RenderSystem.depthMask(false);
-
-        fi.dy.masa.litematica.render.RenderUtils.renderBlockOutline(pos, 0.002F, 2.0F, TARGET_COLOR, mc);
-
-        RenderSystem.depthMask(true);
-        RenderSystem.disableBlend();
+        // MaLiLib's renderBlockOutline is self-contained (sets up its own shader / blend / matrix),
+        // and is safe to call from the world-last render phase.
+        RenderUtils.renderBlockOutline(pos, 0.002F, 2.0F, TARGET_COLOR);
     }
 }
