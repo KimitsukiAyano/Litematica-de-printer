@@ -133,7 +133,7 @@ public class DeprinterHandler implements IClientTickHandler, IRenderer
 
                     if (Configs.Generic.AUTO_SWITCH_TOOL.getBooleanValue())
                     {
-                        switchToBestTool(player, world.getBlockState(this.currentTarget));
+                        switchToToolForBlock(player, world.getBlockState(this.currentTarget));
                     }
                 }
             }
@@ -208,9 +208,44 @@ public class DeprinterHandler implements IClientTickHandler, IRenderer
 
         Vec3d eye = player.getEyePos();
 
+        if (Configs.Generic.TOOL_PRIORITY_ORDER.getBooleanValue())
+        {
+            // Tool-priority order: pick the nearest reachable/visible block from the highest-priority
+            // non-empty tool group. Re-evaluating from the top each time a new target is chosen means
+            // a higher-priority block that comes back into reach (e.g. after moving) is picked up again.
+            for (ToolCategory category : ToolCategory.values())
+            {
+                BlockPos pos = this.findReachableTarget(mc, world, player, eye, reach, category);
+
+                if (pos != null)
+                {
+                    return pos;
+                }
+            }
+
+            return null;
+        }
+
+        // Nearest-first, no tool grouping.
+        return this.findReachableTarget(mc, world, player, eye, reach, null);
+    }
+
+    /**
+     * Returns the nearest valid, reachable, visible target (cachedTargets is nearest-first). When
+     * {@code category} is non-null, only blocks classified into that tool group are considered.
+     */
+    @Nullable
+    private BlockPos findReachableTarget(MinecraftClient mc, ClientWorld world, ClientPlayerEntity player,
+            Vec3d eye, double reach, @Nullable ToolCategory category)
+    {
         for (BlockPos pos : this.cachedTargets)
         {
             if (this.isSkipped(pos) || this.isStillValidTarget(mc, pos) == false)
+            {
+                continue;
+            }
+
+            if (category != null && ToolCategory.classify(world.getBlockState(pos)) != category)
             {
                 continue;
             }
@@ -309,30 +344,73 @@ public class DeprinterHandler implements IClientTickHandler, IRenderer
     }
 
     /**
-     * Choose the fastest tool for the given block from the hotbar only (never the rest of the
-     * inventory) and select that slot. Vanilla-fair convenience feature.
+     * Switch to the correct tool for the given block from the hotbar only (never the rest of the
+     * inventory). The tool class is chosen by {@link ToolCategory}; among matching tools the fastest
+     * is selected. If no matching tool is in the hotbar, the held item is left as-is and the block is
+     * mined with hand / an unsuitable tool at the normal vanilla speed (never instant in survival).
+     * For the HAND group the player is switched to an empty slot when one is available.
      */
-    private static void switchToBestTool(ClientPlayerEntity player, BlockState state)
+    private static void switchToToolForBlock(ClientPlayerEntity player, BlockState state)
     {
-        int bestSlot = player.getInventory().getSelectedSlot();
-        float bestSpeed = player.getInventory().getStack(bestSlot).getMiningSpeedMultiplier(state);
+        ToolCategory category = ToolCategory.classify(state);
+        int currentSlot = player.getInventory().getSelectedSlot();
+
+        if (category == ToolCategory.HAND)
+        {
+            int empty = findEmptyHotbarSlot(player);
+
+            if (empty >= 0 && empty != currentSlot)
+            {
+                player.getInventory().setSelectedSlot(empty);
+            }
+
+            return;
+        }
+
+        int bestSlot = -1;
+        float bestSpeed = 0.0F;
 
         for (int slot = 0; slot < 9; ++slot)
         {
             ItemStack stack = player.getInventory().getStack(slot);
-            float speed = stack.getMiningSpeedMultiplier(state);
 
-            if (speed > bestSpeed)
+            if (ToolCategory.ofStack(stack) == category)
             {
-                bestSpeed = speed;
-                bestSlot = slot;
+                float speed = stack.getMiningSpeedMultiplier(state);
+
+                if (bestSlot < 0 || speed > bestSpeed)
+                {
+                    bestSlot = slot;
+                    bestSpeed = speed;
+                }
             }
         }
 
-        if (bestSlot != player.getInventory().getSelectedSlot())
+        if (bestSlot >= 0 && bestSlot != currentSlot)
         {
             player.getInventory().setSelectedSlot(bestSlot);
         }
+    }
+
+    /** The current slot if it is empty, otherwise the first empty hotbar slot, or -1 if none. */
+    private static int findEmptyHotbarSlot(ClientPlayerEntity player)
+    {
+        int currentSlot = player.getInventory().getSelectedSlot();
+
+        if (player.getInventory().getStack(currentSlot).isEmpty())
+        {
+            return currentSlot;
+        }
+
+        for (int slot = 0; slot < 9; ++slot)
+        {
+            if (player.getInventory().getStack(slot).isEmpty())
+            {
+                return slot;
+            }
+        }
+
+        return -1;
     }
 
     private void skip(BlockPos pos)

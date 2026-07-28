@@ -55,12 +55,20 @@ public class Configs implements IConfigHandler
                 "litematica_deprinter.config.generic.comment.sendRealRotation")
                 .translatedName("litematica_deprinter.config.generic.name.sendRealRotation");
 
-        // Optional: switch to the best tool already present in the hotbar before mining.
-        // Never pulls items from the rest of the inventory. Default off.
+        // Switch to the correct tool (by vanilla tool class) already present in the hotbar before
+        // mining each block. Never pulls items from the rest of the inventory.
         public static final ConfigBoolean AUTO_SWITCH_TOOL = new ConfigBoolean(
-                "autoSwitchTool", false,
+                "autoSwitchTool", true,
                 "litematica_deprinter.config.generic.comment.autoSwitchTool")
                 .translatedName("litematica_deprinter.config.generic.name.autoSwitchTool");
+
+        // ON  : break blocks grouped by tool priority (pickaxe > shears > axe > shovel > hoe > hand),
+        //       nearest/visible first within each group.
+        // OFF : break nearest/visible first, switching to the correct tool per block.
+        public static final ConfigBoolean TOOL_PRIORITY_ORDER = new ConfigBoolean(
+                "toolPriorityOrder", true,
+                "litematica_deprinter.config.generic.comment.toolPriorityOrder")
+                .translatedName("litematica_deprinter.config.generic.name.toolPriorityOrder");
 
         // Render a box around the block currently being targeted.
         public static final ConfigBoolean RENDER_TARGET = new ConfigBoolean(
@@ -80,6 +88,7 @@ public class Configs implements IConfigHandler
                 SCAN_RANGE,
                 SEND_REAL_ROTATION,
                 AUTO_SWITCH_TOOL,
+                TOOL_PRIORITY_ORDER,
                 RENDER_TARGET,
                 DEBUG_LOGGING
         );

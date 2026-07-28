@@ -102,7 +102,8 @@ are ever considered, so the mod never touches unrelated terrain.
 | Mining Attempts / Second | 10 | How often a **new** block may be engaged. Per-block mining time is always the vanilla value; this mostly matters in creative. |
 | Scan Range | 4.5 | How far to look for targets. Always clamped to your vanilla reach. |
 | Send Real Rotation | on | Aim the real view at the target and send it. Keep **on** — this is what makes the mod fair. |
-| Auto Switch Tool | off | Switch to the fastest tool **already in your hotbar** before mining. Never touches the rest of the inventory. |
+| Auto Switch Tool | on | Before mining each block, switch to the **correct tool for its vanilla tool class**, using your **hotbar only**. Never touches the rest of the inventory; if no matching tool is in the hotbar, mines by hand/unsuitable tool at normal speed. |
+| Tool Priority Order | on | **ON:** break blocks grouped by tool priority — pickaxe → shears → axe → shovel → hoe → hand — nearest/visible first within each group. **OFF:** break nearest/visible first, switching tool per block. |
 | Render Target Box | on | Outline the block being mined. |
 | Debug Logging | off | Log deprinter actions. |
 
@@ -112,6 +113,25 @@ are ever considered, so the mod never touches unrelated terrain.
 
 Config and hotkeys live under their own `litematica_deprinter` namespace, so running **Printer and
 Deprinter together** causes no key or setting conflicts.
+
+### Breaking order & tools
+
+*Auto Switch Tool* and *Tool Priority Order* only change **which block is mined next** and **which
+hotbar slot is held** — every fairness rule (look, reach, line-of-sight, vanilla mining time, packet
+flow) is unchanged.
+
+- Each block is classified into a tool group by vanilla mechanics — `mineable/pickaxe`,
+  `mineable/axe`, `mineable/shovel`, `mineable/hoe`, and *shears-effective* blocks (leaves, wool,
+  cobweb, vines, glow lichen, …). A block matching several tools is assigned to the **highest-priority**
+  one (e.g. leaves = shears + hoe → **shears**). Blocks matching none are the **hand** group.
+- **Tool priority (fixed):** pickaxe → shears → axe → shovel → hoe → hand.
+- **Tool Priority Order ON:** all in-reach pickaxe blocks are cleared first, then shears, and so on.
+  Moving so that a higher-priority block re-enters reach makes it the next target again (no leftovers).
+- **Tool Priority Order OFF:** classic nearest-first, still switching to each block's correct tool.
+- Tool switching is **hotbar-only**. If the right tool is not in your hotbar, the block is mined by
+  hand or with an unsuitable tool at the normal (never instant, in survival) speed.
+- Gravity blocks (sand, gravel, concrete powder, …) are treated as **not part of the schematic**, so
+  no falling-block handling or top-down ordering is applied.
 
 ---
 
