@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "litematica_deprinter",
+	"name": "Litematica Deprinter",
+	"version": "${mod_version}",
+
+	"description": "The inverse of Litematica Printer: automatically breaks blocks to match a schematic, using fully vanilla-faithful (fair) mining. Aims the real player view, respects vanilla reach, line-of-sight and mining speed, and never breaks through walls or instantly in survival.",
+	"authors": [
+		"deprinter"
+	],
+	"contact": {
+		"homepage": "https://github.com/KimitsukiAyano/Litematica-de-printer",
+		"issues": "https://github.com/KimitsukiAyano/Litematica-de-printer/issues",
+		"sources": "https://github.com/KimitsukiAyano/Litematica-de-printer"
+	},
+
+	"license": "LGPL-3.0-or-later",
+
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.deprinter.litematicadeprinter.LitematicaDeprinter"
+		],
+		"modmenu": [
+			"com.deprinter.litematicadeprinter.compat.modmenu.ModMenuImpl"
+		]
+	},
+
+	"depends": {
+		"minecraft": ">=1.21 <=1.21.1",
+		"fabricloader": ">=0.15.0",
+		"fabric-api": "*",
+		"malilib": ">=${malilib_version}",
+		"litematica": "*"
+	}
+}

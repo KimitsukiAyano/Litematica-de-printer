@@ -1,0 +1,32 @@
+{
+	"litematica_deprinter.gui.title.configs": "Litematica Deprinter Settings",
+	"litematica_deprinter.gui.button.config_gui.generic": "Generic",
+	"litematica_deprinter.gui.button.config_gui.hotkeys": "Hotkeys",
+
+	"litematica_deprinter.hotkeys.category.generic": "Deprinter hotkeys",
+
+	"litematica_deprinter.label.destroy_mode.extras": "Extras (Printer inverse)",
+	"litematica_deprinter.label.destroy_mode.all": "All (demolition)",
+
+	"litematica_deprinter.config.generic.name.deprinterEnabled": "Deprinter Enabled",
+	"litematica_deprinter.config.generic.comment.deprinterEnabled": "Master toggle for the deprinter. When on, it will break the targeted blocks fairly (vanilla reach/line-of-sight/mining speed).",
+	"litematica_deprinter.config.generic.name.destroyMode": "Destroy Mode",
+	"litematica_deprinter.config.generic.comment.destroyMode": "Extras: break only blocks the schematic does NOT want (extra + wrong block + wrong state) - the true inverse of Printer.\nAll: break every block inside the placement sub-regions (demolition).",
+	"litematica_deprinter.config.generic.name.miningAttemptsPerSecond": "Mining Attempts / Second",
+	"litematica_deprinter.config.generic.comment.miningAttemptsPerSecond": "How often a NEW block may be engaged per second. Per-block mining time is still the vanilla value; this only throttles engagement (mostly relevant in Creative).",
+	"litematica_deprinter.config.generic.name.scanRange": "Scan Range",
+	"litematica_deprinter.config.generic.comment.scanRange": "How far (in blocks) to look for target blocks. Always clamped to your vanilla block interaction range, so it can never exceed a fair reach.",
+	"litematica_deprinter.config.generic.name.sendRealRotation": "Send Real Rotation",
+	"litematica_deprinter.config.generic.comment.sendRealRotation": "Rotate the real player view toward the target and send it to the server before breaking. Strongly recommended to keep ON (this is what makes the mod fair).",
+	"litematica_deprinter.config.generic.name.autoSwitchTool": "Auto Switch Tool",
+	"litematica_deprinter.config.generic.comment.autoSwitchTool": "Switch to the fastest tool already in your hotbar before mining. Never pulls items from the rest of the inventory. Default: off.",
+	"litematica_deprinter.config.generic.name.renderTarget": "Render Target Box",
+	"litematica_deprinter.config.generic.comment.renderTarget": "Draw an outline around the block currently being mined.",
+	"litematica_deprinter.config.generic.name.debugLogging": "Debug Logging",
+	"litematica_deprinter.config.generic.comment.debugLogging": "Log deprinter actions to the game log.",
+
+	"litematica_deprinter.config.hotkeys.name.deprinterToggle": "Toggle Deprinter",
+	"litematica_deprinter.config.hotkeys.comment.deprinterToggle": "Toggles the deprinter on/off. Unbound by default to avoid clashes with Litematica Printer.",
+	"litematica_deprinter.config.hotkeys.name.openConfigGui": "Open Config GUI",
+	"litematica_deprinter.config.hotkeys.comment.openConfigGui": "Opens the Litematica Deprinter settings GUI."
+}

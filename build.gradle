@@ -1,0 +1,67 @@
+plugins {
+	// Loom >= 1.14.10 is required to consume the current Litematica/MaLiLib jars,
+	// which are built with a recent Loom toolchain.
+	id 'fabric-loom' version '1.17.17'
+}
+
+repositories {
+	maven { url 'https://maven.terraformersmc.com/releases/' }
+	// MaLiLib is also published here (older versions only); the exact versions this
+	// project targets are provided as local jars under libs/ (see README).
+	maven { url 'https://masa.dy.fi/maven' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.mappings_version}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+	implementation "com.google.code.findbugs:jsr305:3.0.2"
+
+	// Litematica + MaLiLib are not published to a Maven repo at the versions we target,
+	// so they are consumed as local (remapped) jars. Run ./download-deps.sh to fetch them.
+	modImplementation files('libs/malilib.jar')
+	modImplementation files('libs/litematica.jar')
+
+	// Fabric API (Litematica/MaLiLib require it at runtime)
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	modCompileOnly "com.terraformersmc:modmenu:${project.mod_menu_version}"
+	modLocalRuntime "com.terraformersmc:modmenu:${project.mod_menu_version}"
+}
+
+group = project.group + "." + project.mod_id
+version = project.mod_version
+
+base {
+	archivesName = project.mod_file_name + '-' + project.minecraft_version_out
+}
+
+processResources {
+	inputs.property "mod_version", project.mod_version
+	inputs.property "minecraft_version", project.minecraft_version
+
+	filesMatching("fabric.mod.json") {
+		expand(
+			"mod_version": project.mod_version,
+			"minecraft_version": project.minecraft_version,
+			"malilib_version": project.malilib_version
+		)
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = "UTF-8"
+	it.options.release = 21
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+	withSourcesJar()
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.base.archivesName.get()}" }
+	}
+}
