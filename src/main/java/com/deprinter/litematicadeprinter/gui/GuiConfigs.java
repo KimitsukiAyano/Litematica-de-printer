@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Objects;
 
 import fi.dy.masa.malilib.config.IConfigBase;
-import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
@@ -90,7 +89,6 @@ public class GuiConfigs extends GuiConfigsBase
             this.parent.reCreateListWidget();
             Objects.requireNonNull(this.parent.getListWidget()).resetScrollbarPosition();
             this.parent.initGui();
-            GuiBase.openGui(this.parent);
         }
     }
 }

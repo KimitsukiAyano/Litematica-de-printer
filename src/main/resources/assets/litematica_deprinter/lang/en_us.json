@@ -22,6 +22,11 @@
 	"litematica_deprinter.config.generic.comment.autoSwitchTool": "Before mining each block, switch to the correct tool (by vanilla tool class) already in your hotbar. Never pulls items from the rest of the inventory; if no matching tool is in the hotbar, mines by hand/unsuitable tool at normal speed.",
 	"litematica_deprinter.config.generic.name.toolPriorityOrder": "Tool Priority Order",
 	"litematica_deprinter.config.generic.comment.toolPriorityOrder": "ON: break blocks grouped by tool priority (pickaxe > shears > axe > shovel > hoe > hand), nearest/visible first within each group.\nOFF: break nearest/visible first, switching to the correct tool per block.\nGravity blocks (sand, gravel, ...) are treated as not part of the schematic.",
+	"litematica_deprinter.message.toggled_on": "Litematica Deprinter: ON",
+	"litematica_deprinter.message.toggled_off": "Litematica Deprinter: OFF",
+
+	"litematica_deprinter.config.generic.name.thirdPersonOnToggle": "Third Person On Toggle",
+	"litematica_deprinter.config.generic.comment.thirdPersonOnToggle": "When you press the toggle hotkey, switch the camera to third person while the deprinter is on, and restore the previous view when it is turned off.",
 	"litematica_deprinter.config.generic.name.renderTarget": "Render Target Box",
 	"litematica_deprinter.config.generic.comment.renderTarget": "Draw an outline around the block currently being mined.",
 	"litematica_deprinter.config.generic.name.debugLogging": "Debug Logging",

@@ -104,12 +104,17 @@ are ever considered, so the mod never touches unrelated terrain.
 | Send Real Rotation | on | Aim the real view at the target and send it. Keep **on** — this is what makes the mod fair. |
 | Auto Switch Tool | on | Before mining each block, switch to the **correct tool for its vanilla tool class**, using your **hotbar only**. Never touches the rest of the inventory; if no matching tool is in the hotbar, mines by hand/unsuitable tool at normal speed. |
 | Tool Priority Order | on | **ON:** break blocks grouped by tool priority — pickaxe → shears → axe → shovel → hoe → hand — nearest/visible first within each group. **OFF:** break nearest/visible first, switching tool per block. |
+| Third Person On Toggle | on | When you press the toggle hotkey, switch the camera to third person while the deprinter is on, and restore the previous view when it is turned off. |
 | Render Target Box | on | Outline the block being mined. |
 | Debug Logging | off | Log deprinter actions. |
 
 ### Hotkeys
 - **Toggle Deprinter** — unbound by default (bind it to avoid clashing with Printer).
 - **Open Config GUI** — `D, C` by default.
+
+You can (re)bind these keys from **Mod Menu → Litematica Deprinter → Hotkeys tab**, or via the
+in-game config GUI's **Hotkeys** tab. Pressing the toggle key turns the deprinter on/off and, when
+*Third Person On Toggle* is enabled, flips the camera to third person while it runs.
 
 Config and hotkeys live under their own `litematica_deprinter` namespace, so running **Printer and
 Deprinter together** causes no key or setting conflicts.

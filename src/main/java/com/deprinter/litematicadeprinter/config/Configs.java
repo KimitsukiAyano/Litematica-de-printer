@@ -70,6 +70,13 @@ public class Configs implements IConfigHandler
                 "litematica_deprinter.config.generic.comment.toolPriorityOrder")
                 .translatedName("litematica_deprinter.config.generic.name.toolPriorityOrder");
 
+        // When the toggle hotkey is pressed, switch the camera to third person while the deprinter
+        // is on (and back to the previous view when turned off).
+        public static final ConfigBoolean THIRD_PERSON_ON_TOGGLE = new ConfigBoolean(
+                "thirdPersonOnToggle", true,
+                "litematica_deprinter.config.generic.comment.thirdPersonOnToggle")
+                .translatedName("litematica_deprinter.config.generic.name.thirdPersonOnToggle");
+
         // Render a box around the block currently being targeted.
         public static final ConfigBoolean RENDER_TARGET = new ConfigBoolean(
                 "renderTarget", true,
@@ -89,6 +96,7 @@ public class Configs implements IConfigHandler
                 SEND_REAL_ROTATION,
                 AUTO_SWITCH_TOOL,
                 TOOL_PRIORITY_ORDER,
+                THIRD_PERSON_ON_TOGGLE,
                 RENDER_TARGET,
                 DEBUG_LOGGING
         );
