@@ -1,0 +1,21 @@
+# Gradle / Loom
+.gradle/
+build/
+run/
+remappedSrc/
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+out/
+
+# Local dependency jars (fetched via download-deps.sh)
+libs/*.jar
